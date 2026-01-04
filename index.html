@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wordly • Dictionary SPA</title>
+    <meta name="description" content="Wordly Dictionary SPA: search words, definitions, synonyms, pronunciation, and audio — no reload." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="brand" aria-label="Wordly dictionary">
+        <div class="logo" aria-hidden="true">W</div>
+        <div class="brandText">
+          <h1>Wordly</h1>
+          <p class="sub">Dictionary SPA — fast search, audio, and saved words.</p>
+        </div>
+      </div>
+
+      <div class="topActions">
+        <button id="themeBtn" class="btn btn-secondary" type="button" aria-label="Toggle theme">
+          <span aria-hidden="true">🌙</span>
+          <span class="btnLabel">Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="layout" role="main">
+      <section class="panel" aria-label="Search and results">
+        <form id="searchForm" class="search" aria-label="Search form" autocomplete="off">
+          <label class="sr-only" for="wordInput">Search a word</label>
+
+          <div class="searchBox">
+            <span class="searchIcon" aria-hidden="true">🔎</span>
+            <input
+              id="wordInput"
+              class="input"
+              type="text"
+              inputmode="text"
+              placeholder="Search a word (e.g., resilience)"
+              aria-label="Word search input"
+              required
+            />
+            <button id="clearBtn" class="iconBtn" type="button" aria-label="Clear input">
+              ✕
+            </button>
+          </div>
+
+          <button id="searchBtn" class="btn btn-primary" type="submit" aria-label="Search word">
+            Search
+          </button>
+        </form>
+
+        <div class="statusWrap">
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="progress" class="progress" aria-hidden="true"></div>
+        </div>
+
+        <section id="results" class="results" aria-live="polite" aria-label="Search results">
+          <!-- Dynamic results go here -->
+        </section>
+      </section>
+
+      <aside class="panel side" aria-label="Saved words">
+        <div class="sideHead">
+          <h2>Saved</h2>
+          <button id="clearSavedBtn" class="btn btn-danger" type="button" aria-label="Clear saved words">
+            Clear
+          </button>
+        </div>
+
+        <p class="hint">
+          Click a saved word to load it. Saved words are highlighted in results.
+        </p>
+
+        <ul id="favoritesList" class="favorites" aria-label="Saved words list"></ul>
+
+        <div class="sideFooter" aria-label="About the API">
+          <p class="tiny">
+            API: Free Dictionary API
+            <span class="dot" aria-hidden="true">•</span>
+            <span class="mono">dictionaryapi.dev</span>
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <small>Premium Single Page Application (SPA)</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
